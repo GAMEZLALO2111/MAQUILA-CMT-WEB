@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Taller de Maquila CMT | Cotización rápida</title>
+  <meta name="description" content="Maquila CMT (solo confección): lote repetido, calidad constante y entrega confiable. Cotiza por WhatsApp." />
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#0f1a33;
+      --muted:#9aa6bf;
+      --text:#eef2ff;
+      --line:rgba(255,255,255,.10);
+      --accent:#10b981;     /* verde */
+      --accent2:#60a5fa;    /* azul */
+      --warn:#fbbf24;
+      --danger:#fb7185;
+      --white:#ffffff;
+      --shadow: 0 18px 40px rgba(0,0,0,.35);
+      --radius: 18px;
+      --max: 1100px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 800px at 20% 0%, rgba(16,185,129,.18), transparent 55%),
+                  radial-gradient(1000px 700px at 85% 10%, rgba(96,165,250,.18), transparent 52%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.35;
+    }
+    a{color:inherit}
+    .wrap{max-width:var(--max); margin:0 auto; padding:28px 18px 60px}
+    .topbar{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:16px; padding:10px 2px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.2px;
+    }
+    .logo{
+      width:38px; height:38px; border-radius:12px;
+      background: linear-gradient(135deg, rgba(16,185,129,.9), rgba(96,165,250,.9));
+      box-shadow: 0 10px 26px rgba(0,0,0,.35);
+    }
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 12px; border:1px solid var(--line);
+      border-radius:999px; color:var(--muted);
+      background:rgba(255,255,255,.03);
+      font-size:13px;
+    }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:11px 14px; border-radius:12px; border:1px solid var(--line);
+      background:rgba(255,255,255,.04); color:var(--text);
+      text-decoration:none; font-weight:700;
+      transition:.15s transform ease, .15s background ease;
+      cursor:pointer;
+    }
+    .btn:hover{transform: translateY(-1px); background:rgba(255,255,255,.07)}
+    .btn.primary{
+      border:0;
+      background: linear-gradient(135deg, rgba(16,185,129,.95), rgba(96,165,250,.95));
+      color:#081024;
+      box-shadow: 0 14px 30px rgba(16,185,129,.18);
+    }
+    .btn.primary:hover{background: linear-gradient(135deg, rgba(16,185,129,1), rgba(96,165,250,1))}
+    .hero{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:18px;
+      margin-top:16px;
+    }
+    @media (max-width: 920px){
+      .hero{grid-template-columns:1fr; }
+    }
+    .card{
+      background: rgba(255,255,255,.03);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:18px;
+    }
+    .h1{
+      font-size:42px; line-height:1.05; margin:8px 0 10px;
+      letter-spacing:-.6px;
+    }
+    @media (max-width: 520px){
+      .h1{font-size:34px}
+    }
+    .lead{color:var(--muted); font-size:16px; margin:0 0 14px}
+    .kpi{
+      display:grid; grid-template-columns: repeat(3, 1fr); gap:12px; margin-top:14px
+    }
+    @media (max-width: 520px){ .kpi{grid-template-columns:1fr} }
+    .k{
+      padding:12px; border-radius:16px; border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+    }
+    .k b{display:block; font-size:16px}
+    .k span{color:var(--muted); font-size:13px}
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+      margin-top:18px;
+    }
+    @media (max-width: 920px){ .grid{grid-template-columns:1fr} }
+    .tag{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:6px 10px; border-radius:999px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.03);
+      color:var(--muted);
+      font-size:12px;
+    }
+    .section{margin-top:22px}
+    .section h2{margin:0 0 10px; font-size:22px}
+    .section p{margin:0 0 12px; color:var(--muted)}
+    .list{margin:0; padding-left:18px; color:var(--muted)}
+    .list li{margin:6px 0}
+    .flow{
+      display:grid; grid-template-columns: repeat(4, 1fr); gap:12px;
+    }
+    @media (max-width: 920px){ .flow{grid-template-columns:1fr} }
+    .step{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      border-radius:16px; padding:12px;
+    }
+    .step b{display:block}
+    .step small{color:var(--muted)}
+    table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0;
+      overflow:hidden;
+      border-radius:16px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+    }
+    th, td{
+      padding:12px 10px;
+      border-bottom:1px solid var(--line);
+      text-align:left;
+      font-size:14px;
+    }
+    th{color:var(--muted); font-weight:700; background: rgba(255,255,255,.03)}
+    tr:last-child td{border-bottom:0}
+    .badge{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:6px 10px; border-radius:999px;
+      font-size:12px; font-weight:700;
+      border:1px solid var(--line);
+    }
+    .b-ok{color:#a7f3d0; background: rgba(16,185,129,.10)}
+    .b-mid{color:#bfdbfe; background: rgba(96,165,250,.10)}
+    .b-hi{color:#fecaca; background: rgba(251,113,133,.10)}
+    .split{
+      display:grid; grid-template-columns: 1fr 1fr; gap:14px;
+    }
+    @media (max-width: 920px){ .split{grid-template-columns:1fr} }
+    label{display:block; font-weight:700; margin:10px 0 6px}
+    input, select, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      color:var(--text);
+      outline:none;
+    }
+    textarea{min-height:90px; resize:vertical}
+    .hint{color:var(--muted); font-size:12px; margin-top:6px}
+    .quoteBox{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.02);
+      border-radius:16px;
+      padding:12px;
+      margin-top:12px;
+    }
+    .mono{font-family: var(--mono); font-size:12px; color:#dbeafe; white-space:pre-wrap}
+    .footer{
+      margin-top:22px;
+      color:var(--muted);
+      font-size:12px;
+      display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between;
+      padding-top:14px; border-top:1px solid var(--line);
+    }
+    .warn{
+      color:#fde68a;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <div style="font-size:14px; color:var(--muted); font-weight:700">Taller</div>
+            <div style="font-size:16px;">MAQUILAS CMT</div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:10px; align-items:center;">
+        <span class="pill">Maquila CMT • Informal (sin IVA)</span>
+        <a class="btn primary" href="#cotizar">Cotizar por WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div class="card">
+        <span class="tag">✅ Cliente pone materia prima + corte listo</span>
+        <h1 class="h1">Maquila de confección (CMT) con entrega confiable.</h1>
+        <p class="lead">
+          Producimos por lote con estándar de tiempo (SMV), control de calidad y políticas claras.
+          Ideal para marcas pequeñas, uniformes y pedidos repetidos.
+        </p>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">
+          <a class="btn primary" href="#precios">Ver precios</a>
+          <a class="btn" href="#proceso">Cómo trabajamos</a>
+          <a class="btn" href="#alcance">Qué incluye</a>
+        </div>
+
+        <div class="kpi">
+          <div class="k">
+            <b>Equipo</b>
+            <span>Recta + Over 3/5 hilos + Collaretera</span>
+          </div>
+          <div class="k">
+            <b>Capacidad planeada</b>
+            <span>5 h/día (4 h netas de costura)</span>
+          </div>
+          <div class="k">
+            <b>Entrega</b>
+            <span>Punto medio o envío (costo aparte)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin:0 0 10px;">Contacto rápido</h2>
+        <p style="margin:0 0 14px; color:var(--muted)">
+          Respuesta por WhatsApp. Para cotizar necesitamos modelo, cantidad, tallas, fecha y confirmar que traes corte listo.
+        </p>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn primary" id="waTop" href="#">Abrir WhatsApp</a>
+          <a class="btn" href="#cotizar">Armar cotización</a>
+        </div>
+
+        <div class="section" style="margin-top:16px;">
+          <h2 style="margin:0 0 10px;">Ubicación / Zona</h2>
+          <p style="margin:0; color:var(--muted)">GUADALAJAR, JAL (entregas en punto medio)</p>
+        </div>
+
+        <div class="section" style="margin-top:16px;">
+          <h2 style="margin:0 0 10px;">Productos típicos</h2>
+          <ul class="list">
+            <li>Playeras y polos sencillos (punto)</li>
+            <li>Mandiles / uniformes ligeros</li>
+            <li>Pants / shorts sencillos (según ficha)</li>
+          </ul>
+          <div class="hint">Si hay cierres, vivos o muchas piezas, se cotiza como “Complejo”.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card" id="alcance">
+        <h2>Qué incluye</h2>
+        <ul class="list">
+          <li>Confección completa según ficha o muestra</li>
+          <li>Costura (recta/over/collaretera)</li>
+          <li>Limpieza de hilos + revisión de calidad</li>
+          <li>Empaque básico</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Qué NO incluye (se cotiza aparte)</h2>
+        <ul class="list">
+          <li>Materia prima (tela/avíos)</li>
+          <li>Patronaje / graduación</li>
+          <li>Corte (si no traes corte listo)</li>
+          <li>Bordado/DTF/serigrafía</li>
+          <li>Envío</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Regla clave</h2>
+        <p style="color:var(--muted); margin:0 0 10px;">
+          Para respetar precio y fecha:
+        </p>
+        <div class="pill" style="border-color:rgba(251,191,36,.25); color:#fde68a;">
+          ☑ Corte completo por talla y color (conteo)
+        </div>
+        <p class="hint">
+          Si el corte viene incompleto, mezclado o con variaciones, se pausa o se recotiza porque cambia el tiempo por pieza.
+        </p>
+      </div>
+    </div>
+
+    <div class="card section" id="proceso">
+      <h2>Cómo trabajamos (flujo del pedido)</h2>
+      <p>Proceso único y repetible: evita confusiones, atrasos y recotizaciones.</p>
+      <div class="flow">
+        <div class="step"><b>1) Requisitos</b><small>Modelo + cantidad + tallas + fecha + foto/muestra</small></div>
+        <div class="step"><b>2) Validación</b><small>Materia prima + avíos + corte listo (cliente)</small></div>
+        <div class="step"><b>3) Cotización</b><small>Precio por volumen + políticas + entrega</small></div>
+        <div class="step"><b>4) Anticipo</b><small>Se agenda producción</small></div>
+      </div>
+      <div class="flow" style="margin-top:12px;">
+        <div class="step"><b>5) Producción</b><small>Secuencia estándar + guías/jigs</small></div>
+        <div class="step"><b>6) Calidad</b><small>Checklist: costuras, medidas, limpieza</small></div>
+        <div class="step"><b>7) Entrega</b><small>Punto medio o envío</small></div>
+        <div class="step"><b>8) Pago final</b><small>Liquidación y cierre</small></div>
+      </div>
+    </div>
+
+    <div class="card section" id="precios">
+      <h2>Precios de referencia (CMT, sin materia prima)</h2>
+      <p>Precios informales para arrancar. Se ajustan según ficha, complejidad y volumen.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Nivel</th>
+            <th>Ejemplo típico</th>
+            <th>1–20 pzas</th>
+            <th>21–50</th>
+            <th>51–100</th>
+            <th>101+</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge b-ok">Básico</span></td>
+            <td>Playera sencilla / dobladillo collareta</td>
+            <td>$110</td>
+            <td>$100</td>
+            <td>$90</td>
+            <td>$85</td>
+          </tr>
+          <tr>
+            <td><span class="badge b-mid">Medio</span></td>
+            <td>Polo sencillo / bolsillo / más piezas</td>
+            <td>$155</td>
+            <td>$140</td>
+            <td>$125</td>
+            <td>$115</td>
+          </tr>
+          <tr>
+            <td><span class="badge b-hi">Complejo</span></td>
+            <td>Cierres / vivos / pretina / muchas piezas</td>
+            <td>$220</td>
+            <td>$200</td>
+            <td>$180</td>
+            <td>$165</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="split" style="margin-top:14px;">
+        <div class="quoteBox">
+          <b>Recargos estándar</b>
+          <ul class="list">
+            <li><span class="warn">Rush/Express:</span> +40% (cupo limitado)</li>
+            <li>Lote &lt; 10 pzas: +20%</li>
+            <li>Muchas variaciones (colores/tallas mezcladas): +10%</li>
+          </ul>
+        </div>
+        <div class="quoteBox">
+          <b>Recotización / Pausa</b>
+          <ul class="list">
+            <li>Falta material o avíos → se pausa</li>
+            <li>Corte incompleto / mezclado → se pausa o recotiza</li>
+            <li>Cambios después de aprobar ficha → recotiza</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card section" id="cotizar">
+      <h2>Cotización rápida (genera mensaje para WhatsApp)</h2>
+      <p>Llena lo básico y te armamos el mensaje con requisitos. Esto evita ida y vuelta.</p>
+
+      <div class="split">
+        <div>
+          <label>Tipo de prenda / modelo</label>
+          <input id="modelo" placeholder="Ej. Playera básica cuello redondo" />
+
+          <div class="split">
+            <div>
+              <label>Cantidad total</label>
+              <input id="cantidad" type="number" min="1" placeholder="Ej. 50" />
+            </div>
+            <div>
+              <label>Nivel</label>
+              <select id="nivel">
+                <option value="Básico">Básico</option>
+                <option value="Medio">Medio</option>
+                <option value="Complejo">Complejo</option>
+              </select>
+            </div>
+          </div>
+
+          <label>Tallas / colores (conteo)</label>
+          <textarea id="tallas" placeholder="Ej. S:10 / M:20 / L:20 | Negro:50"></textarea>
+
+          <label>Fecha requerida</label>
+          <input id="fecha" placeholder="Ej. 15 de febrero" />
+
+          <label>Notas (opcional)</label>
+          <textarea id="notas" placeholder="Ej. Colocar etiqueta del cliente, empaque individual, etc."></textarea>
+
+          <div class="hint">Recuerda: para maquila CMT el cliente debe traer tela + avíos + corte listo por talla/color.</div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+            <button class="btn primary" id="btnWhats">Enviar a WhatsApp</button>
+            <button class="btn" id="btnPreview" type="button">Ver mensaje</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="quoteBox">
+            <b>Mensaje (vista previa)</b>
+            <div class="mono" id="preview" style="margin-top:10px;">Llena el formulario y presiona “Ver mensaje”.</div>
+          </div>
+
+          <div class="quoteBox" style="margin-top:12px;">
+            <b>Checklist para aceptar pedido</b>
+            <ul class="list">
+              <li>Foto/muestra o ficha del modelo</li>
+              <li>Conteo por talla y color</li>
+              <li>Materia prima + avíos completos (cliente)</li>
+              <li><b>Corte listo</b> (no mezclado)</li>
+              <li>Fecha requerida</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div>© <span id="year"></span> MAQUILAS CMT — Maquila CMT (informal)</div>
+      <div>Contacto WhatsApp: <b>+52 3329222685</b></div>
+    </div>
+  </div>
+
+  <script>
+    // ====== CONFIG ======
+    // Usa formato internacional sin + para WhatsApp: 52 + número (ej. 5213312345678)
+    const WHATSAPP_NUMBER = "523329222685"; // <-- CAMBIA ESTO
+    const BRAND = "MAQUILAS CMT";          // <-- CAMBIA ESTO
+
+    // ====== Helpers ======
+    const $ = (id) => document.getElementById(id);
+
+    function buildMessage() {
+      const modelo = ($("modelo").value || "").trim();
+      const cantidad = ($("cantidad").value || "").trim();
+      const nivel = $("nivel").value;
+      const tallas = ($("tallas").value || "").trim();
+      const fecha = ($("fecha").value || "").trim();
+      const notas = ($("notas").value || "").trim();
+
+      const lines = [];
+      lines.push(`Hola, quiero cotizar maquila CMT con ${BRAND}.`);
+      lines.push("");
+      lines.push(`• Modelo: ${modelo || "(pendiente)"}`);
+      lines.push(`• Cantidad: ${cantidad || "(pendiente)"}`);
+      lines.push(`• Nivel: ${nivel}`);
+      lines.push(`• Tallas/colores (conteo): ${tallas || "(pendiente)"}`);
+      lines.push(`• Fecha requerida: ${fecha || "(pendiente)"}`);
+      if (notas) lines.push(`• Notas: ${notas}`);
+      lines.push("");
+      lines.push("Confirmo que yo pongo materia prima (tela/avíos) y entrego CORTE listo por talla y color.");
+      lines.push("¿Qué precio por pieza y fecha de entrega me puedes dar?");
+
+      return lines.join("\n");
+    }
+
+    function openWhatsApp(message) {
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank");
+    }
+
+    // ====== Bind ======
+    $("year").textContent = new Date().getFullYear();
+
+    // Top WhatsApp button with a short default message
+    const topMsg = `Hola, quiero información de maquila CMT con ${BRAND}. ¿Qué datos necesitas para cotizar?`;
+    $("waTop").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(topMsg)}`;
+
+    $("btnPreview").addEventListener("click", () => {
+      $("preview").textContent = buildMessage();
+    });
+
+    $("btnWhats").addEventListener("click", () => {
+      const msg = buildMessage();
+      $("preview").textContent = msg;
+      openWhatsApp(msg);
+    });
+  </script>
+</body>
+</html>
